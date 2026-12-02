@@ -74,7 +74,7 @@ jobs:
       # latest only ever points at a signed digest of main's newest commit.
       - name: Publish signed image
         id: push
-        uses: 0xmichalis/repo-tooling/actions/publish-image@bfddb8ac3808b18b4dfff99cb030099b8331f0ad
+        uses: 0xmichalis/repo-tooling/actions/publish-image@c42921b62baa9cdf1fe0bacb88b17a2b74c03bd6
         with:
           image: ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
           signing-key: ${{ secrets.COSIGN_PRIVATE_KEY }}
