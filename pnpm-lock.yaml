@@ -27,8 +27,8 @@ importers:
         specifier: ^7.4.0
         version: 7.4.0(graphql@17.1.0)
       viem:
-        specifier: ^2.58.6
-        version: 2.58.6(@typescript/typescript6@6.0.2)
+        specifier: ^2.58.8
+        version: 2.58.8(@typescript/typescript6@6.0.2)
     devDependencies:
       '@types/chai':
         specifier: ^5.2.3
@@ -1651,8 +1651,8 @@ packages:
       typescript:
         optional: true
 
-  viem@2.58.6:
-    resolution: {integrity: sha512-dBxl7nsHrENzD3HR/wOeeH2NcfXSwoEibTSZKJR7kcQOyqIDa50O27H2JU2ZMAQqS1QrEojaYCy6dLWIsdb9cA==}
+  viem@2.58.8:
+    resolution: {integrity: sha512-kQBP9j2gkL1j+eCIV3qs+cfS2NvltlNX2BcJ2C1qKlCIjP6ibqvIlZSJN8OJ+CR8j/pJpUUoG97179upObcw3g==}
     peerDependencies:
       mppx: '>=0.17.0'
       typescript: '>=5.0.4'
@@ -1677,8 +1677,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2684,9 +2684,9 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  isows@1.0.7(ws@8.23.0):
+  isows@1.0.7(ws@8.23.1):
     dependencies:
-      ws: 8.23.0
+      ws: 8.23.1
 
   joycon@3.1.1: {}
 
@@ -3168,9 +3168,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(@typescript/typescript6@6.0.2)
-      isows: 1.0.7(ws@8.23.0)
+      isows: 1.0.7(ws@8.23.1)
       ox: 0.14.29(@typescript/typescript6@6.0.2)
-      ws: 8.23.0
+      ws: 8.23.1
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
     transitivePeerDependencies:
@@ -3178,16 +3178,16 @@ snapshots:
       - utf-8-validate
       - zod
 
-  viem@2.58.6(@typescript/typescript6@6.0.2):
+  viem@2.58.8(@typescript/typescript6@6.0.2):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(@typescript/typescript6@6.0.2)
-      isows: 1.0.7(ws@8.23.0)
+      isows: 1.0.7(ws@8.23.1)
       ox: 0.14.67(@typescript/typescript6@6.0.2)
-      ws: 8.23.0
+      ws: 8.23.1
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
     transitivePeerDependencies:
@@ -3205,6 +3205,6 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.23.0: {}
+  ws@8.23.1: {}
 
   yocto-queue@0.1.0: {}
