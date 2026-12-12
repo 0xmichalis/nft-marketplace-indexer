@@ -27,8 +27,8 @@ importers:
         specifier: ^7.4.0
         version: 7.4.0(graphql@17.1.0)
       viem:
-        specifier: ^2.58.8
-        version: 2.58.8(@typescript/typescript6@6.0.2)
+        specifier: ^2.58.10
+        version: 2.58.10(@typescript/typescript6@6.0.2)
     devDependencies:
       '@types/chai':
         specifier: ^5.2.3
@@ -70,11 +70,11 @@ importers:
         specifier: 12.0.3
         version: 12.0.3
       prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
+        specifier: ^3.10.2
+        version: 3.10.2
       prettier-plugin-packagejson:
         specifier: ^3.1.0
-        version: 3.1.0(prettier@3.10.1)
+        version: 3.1.0(prettier@3.10.2)
       tsx:
         specifier: ^4.21.0
         version: 4.23.15
@@ -1414,8 +1414,8 @@ packages:
       prettier:
         optional: true
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -1655,8 +1655,8 @@ packages:
       typescript:
         optional: true
 
-  viem@2.58.8:
-    resolution: {integrity: sha512-kQBP9j2gkL1j+eCIV3qs+cfS2NvltlNX2BcJ2C1qKlCIjP6ibqvIlZSJN8OJ+CR8j/pJpUUoG97179upObcw3g==}
+  viem@2.58.10:
+    resolution: {integrity: sha512-/jbUhu/aKTMT7E//ooGfW1UH2kcGgs42INvx1+HhsY4DHeGFiom/NU5rI/Fzl01GsMuLaMc/TflEX425AGxe4A==}
     peerDependencies:
       mppx: '>=0.17.0'
       typescript: '>=5.0.4'
@@ -2892,13 +2892,13 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-packagejson@3.1.0(prettier@3.10.1):
+  prettier-plugin-packagejson@3.1.0(prettier@3.10.2):
     dependencies:
       sort-package-json: 4.1.0
     optionalDependencies:
-      prettier: 3.10.1
+      prettier: 3.10.2
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   process-warning@5.1.1: {}
 
@@ -3184,7 +3184,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  viem@2.58.8(@typescript/typescript6@6.0.2):
+  viem@2.58.10(@typescript/typescript6@6.0.2):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
