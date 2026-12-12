@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up Node dependencies
-        uses: 0xmichalis/repo-tooling/actions/setup-node@bf2a1994cc347fc6924877153dd3c26df5db9893
+        uses: 0xmichalis/repo-tooling/actions/setup-node@f63c7362ae240ba273adb11b32d114dff2de7f10
         with:
           node-version: "24"
 
@@ -74,7 +74,7 @@ jobs:
       # latest only ever points at a signed digest of main's newest commit.
       - name: Publish signed image
         id: push
-        uses: 0xmichalis/repo-tooling/actions/publish-image@bf2a1994cc347fc6924877153dd3c26df5db9893
+        uses: 0xmichalis/repo-tooling/actions/publish-image@f63c7362ae240ba273adb11b32d114dff2de7f10
         with:
           image: ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
           signing-key: ${{ secrets.COSIGN_PRIVATE_KEY }}
