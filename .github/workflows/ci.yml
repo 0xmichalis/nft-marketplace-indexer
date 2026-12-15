@@ -54,7 +54,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: 0xmichalis/repo-tooling/.github/workflows/docker-image.yml@32d79a59748ce7d1b094326c8ea6ab8bf0605aa5
+    uses: 0xmichalis/repo-tooling/.github/workflows/docker-image.yml@46cf8a3623762a4a670e9fd3bebcc8235bd3b049
     with:
       image: ghcr.io/${{ github.repository_owner }}/nft-marketplace-indexer
     secrets:
