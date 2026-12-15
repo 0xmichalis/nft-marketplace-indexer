@@ -48,35 +48,15 @@ jobs:
   build-and-push:
     if: github.ref == 'refs/heads/main'
     needs: [build-and-test]
-    runs-on: ubuntu-latest
-    # Serialize publishing so an older run cannot move latest after a newer one.
     concurrency:
       group: build-and-push
       cancel-in-progress: false
     permissions:
       contents: read
       packages: write
-    env:
-      IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/nft-marketplace-indexer
-    steps:
-      # This job holds the image signing key, so its actions are pinned.
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Log in to GHCR
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-
-      - name: Build Docker image
-        run: docker build --pull -t "$IMAGE_NAME:sha-$GITHUB_SHA" .
-
-      # latest only ever points at a signed digest of main's newest commit.
-      - name: Publish signed image
-        id: push
-        uses: 0xmichalis/repo-tooling/actions/publish-image@f63c7362ae240ba273adb11b32d114dff2de7f10
-        with:
-          image: ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
-          signing-key: ${{ secrets.COSIGN_PRIVATE_KEY }}
-          signing-password: ${{ secrets.COSIGN_PASSWORD }}
-          token: ${{ github.token }}
+    uses: 0xmichalis/repo-tooling/.github/workflows/docker-image.yml@32d79a59748ce7d1b094326c8ea6ab8bf0605aa5
+    with:
+      image: ghcr.io/${{ github.repository_owner }}/nft-marketplace-indexer
+    secrets:
+      signing-key: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      signing-password: ${{ secrets.COSIGN_PASSWORD }}
