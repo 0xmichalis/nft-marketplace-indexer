@@ -45,6 +45,7 @@
     "envio": "3.14.0",
     "graphql": "^17.1.0",
     "graphql-request": "^7.4.0",
+    "js-yaml": "5.5.0",
     "viem": "^2.58.13"
   },
   "engines": {
