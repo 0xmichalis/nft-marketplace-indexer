@@ -151,8 +151,9 @@ pnpm test:unit
 ## Deployment
 
 The default configuration reads Ethereum from PublicNode. Restart against the same
-database to resume from its stored block. For an empty database or a gap beyond the
-public endpoint's recent history, configure an archive-capable RPC before starting.
+database to resume from its stored block. Compose mounts the local `config.yaml`
+into the indexer container. For an empty database or a gap beyond the public
+endpoint's recent history, set an archive RPC as the `sync` source in that file.
 [PublicNode archive access](https://ethereum.publicnode.com/#faq)
 
 Copy the following `.env.*.example` files to `.env.*` and update as you see fit:
@@ -163,7 +164,25 @@ cp .env.hasura.example .env.hasura
 cp .env.indexer.example .env.indexer
 ```
 
-Then you should be able to start a local deployment with:
+To configure Alchemy as a fallback, set `ENVIO_ALCHEMY_API_KEY` in `.env.indexer`
+and add this entry to the Ethereum `rpc` list in `config.yaml`. The block interval
+fits Alchemy's free-tier log query limit.
+[Alchemy header authentication](https://www.alchemy.com/docs/how-to-use-api-keys-in-http-headers) ·
+[Alchemy log limits](https://www.alchemy.com/docs/chains/ethereum/ethereum-api-endpoints/eth-get-logs)
+
+```yaml
+- url: https://eth-mainnet.g.alchemy.com/v2
+  for: fallback
+  headers:
+    Authorization: "Bearer ${ENVIO_ALCHEMY_API_KEY}"
+  initial_block_interval: 10
+  interval_ceiling: 10
+```
+
+For a backfill through Alchemy, set its role to `sync` and PublicNode's role to
+`fallback`.
+
+Start the local deployment.
 
 ```sh
 pnpm start
