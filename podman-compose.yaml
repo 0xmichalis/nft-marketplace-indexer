@@ -91,6 +91,8 @@ services:
     pull_policy: always
     ports:
       - "127.0.0.1:9898:9898"
+    volumes:
+      - ./config.yaml:/envio-indexer/config.yaml:ro
     depends_on:
       - graphql-engine
     restart: unless-stopped
