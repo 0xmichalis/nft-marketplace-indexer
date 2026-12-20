@@ -3,8 +3,9 @@ FROM node:24-bookworm-slim
 # --no-install-recommends keeps the image smaller by avoiding extra dependencies.
 # rm -rf /var/lib/apt/lists/* cleans up cached package lists to reduce image size.
 # psql is needed for dumping and restoring the initial effects cache.
+# Envio uses the system CA bundle to verify HTTPS RPC certificates.
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends postgresql-client && \
+    apt-get install -y --no-install-recommends ca-certificates postgresql-client && \
     rm -rf /var/lib/apt/lists/*
 
 ENV PNPM_HOME="/pnpm"
