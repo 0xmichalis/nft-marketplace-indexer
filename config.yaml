@@ -8,10 +8,8 @@ chains:
   - id: 1
     start_block: 0
     rpc:
-      - url: https://eth.llamarpc.com
-        for: fallback
       - url: https://ethereum-rpc.publicnode.com
-        for: fallback
+        for: sync
     contracts:
       - name: Seaport
         address:

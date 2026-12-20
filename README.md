@@ -150,6 +150,11 @@ pnpm test:unit
 
 ## Deployment
 
+The default configuration reads Ethereum from PublicNode. Restart against the same
+database to resume from its stored block. For an empty database or a gap beyond the
+public endpoint's recent history, configure an archive-capable RPC before starting.
+[PublicNode archive access](https://ethereum.publicnode.com/#faq)
+
 Copy the following `.env.*.example` files to `.env.*` and update as you see fit:
 
 ```sh
@@ -187,8 +192,7 @@ Track the deployment status and other metadata about the indexer by running the 
 
 ### Upgrades
 
-When upgrading from Envio V2, use Node.js 22.15+ and provide `ENVIO_API_TOKEN`
-for HyperSync. Rename `TUI_OFF=true` to `ENVIO_TUI=false`,
+When upgrading from Envio V2, use Node.js 22.15+. Rename `TUI_OFF=true` to `ENVIO_TUI=false`,
 `ENVIO_PG_PUBLIC_SCHEMA` to `ENVIO_PG_SCHEMA`, and `CONFIG_FILE` to `ENVIO_CONFIG`
 in any external deployment configuration. Envio 3.14.0 cannot resume V2 storage;
 reindexing is required. `pnpm envio start --restart` clears the configured indexer
