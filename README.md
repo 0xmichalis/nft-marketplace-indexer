@@ -164,23 +164,24 @@ cp .env.hasura.example .env.hasura
 cp .env.indexer.example .env.indexer
 ```
 
-To configure Alchemy as a fallback, set `ENVIO_ALCHEMY_API_KEY` in `.env.indexer`
-and add this entry to the Ethereum `rpc` list in `config.yaml`. The block interval
-fits Alchemy's free-tier log query limit.
+Set `ENVIO_ALCHEMY_API_KEY` in `.env.indexer` to enable Alchemy as a fallback in
+the container. It uses header authentication and queries up to ten blocks per
+log request on the Free plan. The container uses an explicitly configured
+Ethereum Alchemy RPC if your configuration already includes one.
 [Alchemy header authentication](https://www.alchemy.com/docs/how-to-use-api-keys-in-http-headers) ·
 [Alchemy log limits](https://www.alchemy.com/docs/chains/ethereum/ethereum-api-endpoints/eth-get-logs)
 
+For an archive backfill through Alchemy, add this entry to the Ethereum `rpc`
+list in `config.yaml` and set PublicNode's role to `fallback`.
+
 ```yaml
 - url: https://eth-mainnet.g.alchemy.com/v2
-  for: fallback
+  for: sync
   headers:
     Authorization: "Bearer ${ENVIO_ALCHEMY_API_KEY}"
   initial_block_interval: 10
   interval_ceiling: 10
 ```
-
-For a backfill through Alchemy, set its role to `sync` and PublicNode's role to
-`fallback`.
 
 Start the local deployment.
 

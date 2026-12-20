@@ -26,6 +26,9 @@ importers:
       graphql-request:
         specifier: ^7.4.0
         version: 7.4.0(graphql@17.1.0)
+      js-yaml:
+        specifier: 5.5.0
+        version: 5.5.0
       viem:
         specifier: ^2.58.13
         version: 2.58.13(@typescript/typescript6@6.0.2)

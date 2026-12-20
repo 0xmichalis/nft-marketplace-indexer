@@ -25,4 +25,4 @@ RUN pnpm prune --prod --ignore-scripts
 
 COPY ./ ./
 
-CMD pnpm envio start
+CMD ["sh", "./scripts/start-indexer.sh"]
