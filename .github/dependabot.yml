@@ -1,40 +1,22 @@
 version: 2
+
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+      day: saturday
+
 updates:
   - package-ecosystem: "npm"
     directory: "/"
-    schedule:
-      interval: "weekly"
-      day: saturday
     ignore:
       # The indexer refuses to resume storage written by any other envio
       # version, so an upgrade means a full reindex and is done by hand.
       - dependency-name: "envio"
-    groups:
-      typescript-eslint:
-        patterns:
-          - "typescript"
-          - "typescript-eslint"
-          - "@typescript/*"
-          - "@typescript-eslint/*"
-          - "@types/node"
-          - "eslint"
-          - "eslint-*"
-      graphql:
-        patterns:
-          - "graphql"
-          - "graphql-request"
-      npm-dependencies:
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
+
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
-      day: saturday
-    groups:
-      github-actions:
-        patterns:
-          - "*"
+    patterns: ["*"]
+    multi-ecosystem-group: dependencies
